@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Para Justin 💚</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Fuente elegante -->
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: url("https://i.pinimg.com/originals/7b/8a/67/7b8a67a4d3b2e49d9b8bfc3b4e9b4d9c.jpg") center/cover fixed;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    .overlay {
+      background: rgba(0,0,0,0.55);
+      min-height: 100vh;
+      padding: 30px;
+      text-align: center;
+    }
+
+    h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3em;
+      margin-bottom: 10px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.12);
+      backdrop-filter: blur(6px);
+      border-radius: 20px;
+      padding: 25px;
+      max-width: 700px;
+      margin: auto;
+      box-shadow: 0 0 25px rgba(255,0,0,0.4);
+    }
+
+    .message {
+      font-size: 1.1em;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    button {
+      background: #e63946;
+      border: none;
+      color: white;
+      padding: 12px 20px;
+      margin: 8px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-size: 1em;
+    }
+
+    button:hover {
+      background: #ff4d6d;
+    }
+
+    .poem {
+      display: none;
+      margin-top: 15px;
+      font-style: italic;
+    }
+
+    .gallery img {
+      max-width: 120px;
+      border-radius: 12px;
+      margin: 5px;
+    }
+
+    input[type="file"] {
+      margin-top: 10px;
+    }
+
+    .heart {
+      position: fixed;
+      top: -10px;
+      font-size: 20px;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="overlay">
+    <h1>Feliz San Valentín 💚</h1>
+
+    <div class="card">
+      <div class="message">
+        <p>
+          Mi Justin, eres el mejor.  
+          Gracias por entrar a mi vida y espero que sigamos juntos mucho tiempo.  
+          Gracias por ser paciente conmigo y gracias por amarme como soy.  
+          <br><br>
+          Te amo muchote, precioso 💚
+        </p>
+      </div>
+
+      <!-- Música -->
+      <audio id="music" loop>
+        <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_ae3f6e2c8b.mp3" type="audio/mpeg">
+      </audio>
+      <button onclick="toggleMusic()">🎶 Música</button>
+
+      <!-- Poema secreto -->
+      <button onclick="showPoem()">💌 Poema secreto</button>
+      <div class="poem" id="poem">
+        Como tu magia, llegaste sin aviso,<br>
+        y convertiste mis días en hogar.<br>
+        En cada pixel, en cada latido,<br>
+        siempre te voy a elegir, Justin 💚
+      </div>
+
+      <!-- Galería -->
+      <h3>📸 Nuestros recuerdos</h3>
+      <input type="file" multiple accept="image/*" onchange="loadImages(event)">
+      <div class="gallery" id="gallery"></div>
+    </div>
+  </div>
+
+  <script>
+    // corazones cayendo
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "💚";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (3 + Math.random() * 5) + "s";
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 8000);
+    }
+    setInterval(createHeart, 400);
+
+    // música
+    const music = document.getElementById("music");
+    let playing = false;
+    function toggleMusic() {
+      if (!playing) {
+        music.play();
+        playing = true;
+      } else {
+        music.pause();
+        playing = false;
+      }
+    }
+
+    // poema
+    function showPoem() {
+      document.getElementById("poem").style.display = "block";
+    }
+
+    // galería
+    function loadImages(event) {
+      const gallery = document.getElementById("gallery");
+      gallery.innerHTML = "";
+      Array.from(event.target.files).forEach(file => {
+        const img = document.createElement("img");
+        img.src = URL.createObjectURL(file);
+        gallery.appendChild(img);
+      });
+    }
+  </script>
+</body>
+</html>
